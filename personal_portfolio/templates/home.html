@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome to {{ name }}'s Portfolio</h1>
+<img src="{{ url_for('static', filename='profile.jpg') }}" alt="Profile" width="200">
+<h2>Skills:</h2>
+<ul>
+    {% for skill in skills %}
+        <li>{{ skill }}</li>
+    {% endfor %}
+</ul>
+
+{% if available_for_hire %}
+    <p style="color:green;">Available for hire!</p>
+{% endif %}
+{% endblock %}

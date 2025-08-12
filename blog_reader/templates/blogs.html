@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% for blog in blogs %}
+<div class="blog-card {% if blog.featured %}highlight{% endif %}">
+    <img src="{{ url_for('static', filename=blog.image) }}" width="200">
+    <h2>{{ blog.title }}</h2>
+    <p>By {{ blog.author }}</p>
+    <p>{{ blog.snippet }}</p>
+    {% if blog.featured %}
+        <span style="color:red;">Featured</span>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

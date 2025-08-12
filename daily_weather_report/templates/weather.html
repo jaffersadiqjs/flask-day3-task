@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ weather.city }} - {{ weather.condition }}</h2>
+<img src="{{ url_for('static', filename='images/' + weather.icon) }}" alt="Weather Icon" width="100">
+<p>Temperature: {{ weather.temperature }}°C</p>
+
+{% if weather.temperature > 30 %}
+<p style="color:red;">Stay Hydrated!</p>
+{% endif %}
+
+<canvas id="tempChart" width="400" height="200"></canvas>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex; gap:20px;">
+{% for product in products %}
+    <div style="border:1px solid #ccc; padding:10px;">
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" width="150">
+        <h3>{{ product.name }}</h3>
+        <p>₹{{ product.price }}</p>
+        {% if product.in_stock %}
+            <button>Buy Now</button>
+        {% else %}
+            <p style="color:red;">Out of Stock</p>
+        {% endif %}
+    </div>
+{% endfor %}
+</div>
+{% endblock %}

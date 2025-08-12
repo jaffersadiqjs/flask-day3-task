@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex; gap:20px;">
+{% for member in team %}
+    <div>
+        <img src="{{ url_for('static', filename='images/' + member.photo) }}" width="150">
+        <h3>{{ member.name }}</h3>
+        <p>{{ member.role }}</p>
+        {% if member.role == 'Team Lead' %}
+            <span style="color:green;">Leader</span>
+        {% endif %}
+    </div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+    <a href="/menu">Menu</a>
+</nav>
+<hr>
+{% block content %}{% endblock %}
+<hr>
+<footer>© 2025 My Restaurant</footer>
+</body>
+</html>

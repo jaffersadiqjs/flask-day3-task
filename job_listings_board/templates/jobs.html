@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+{% for job in jobs %}
+<div class="job-card {% if job.remote %}highlight{% endif %}">
+    <img src="{{ url_for('static', filename=job.logo) }}" alt="Logo" width="50">
+    <h3>{{ job.title }}</h3>
+    <p>{{ job.company }}</p>
+    {% if job.remote %}
+        <p style="color:green;">Remote Available</p>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}
